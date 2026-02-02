@@ -1,0 +1,76 @@
+server:
+  port: 8888
+
+app:
+  api-prefix: /api/v1
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin Access-Control-Allow-Credentials
+      globalcors:
+        corsConfigurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:8080"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - "*"
+            allowCredentials: true
+      routes:
+        - id: identity_service
+          uri: http://localhost:8084
+          predicates:
+            - Path=${app.api-prefix}/identity/**
+          filters:
+            - StripPrefix=2
+
+        - id: payment_service
+          uri: http://localhost:8086
+          predicates:
+            - Path=${app.api-prefix}/payment/**
+          filters:
+            - StripPrefix=2
+
+        - id: cart_service
+          uri: http://localhost:8082
+          predicates:
+            - Path=${app.api-prefix}/carts/**
+          filters:
+            - StripPrefix=2
+
+        - id: order_service
+          uri: http://localhost:8083
+          predicates:
+            - Path=${app.api-prefix}/orders/**
+          filters:
+            - StripPrefix=2
+
+        - id: product_service
+          uri: http://localhost:8088
+          predicates:
+            - Path=${app.api-prefix}/products/**
+          filters:
+            - StripPrefix=2
+
+        - id: profile_service
+          uri: bolt://localhost:7687
+          predicates:
+            - Path=${app.api-prefix}/profile/**
+          filters:
+            - StripPrefix=2
+
+        - id: rating_service
+          uri: http://localhost:8087
+          predicates:
+            - Path=${app.api-prefix}/ratings/**
+          filters:
+            - StripPrefix=2

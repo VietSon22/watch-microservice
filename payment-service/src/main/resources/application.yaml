@@ -1,0 +1,26 @@
+server:
+  port: 8086
+
+
+spring:
+  application:
+    name: payment-service
+  datasource:
+    url: "jdbc:mysql://localhost:3306/payment_service"
+    username: root
+    password: 123456
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+vnpay:
+  return-url: http://localhost:8086/payment/vnpay/callback
+  tmn-code: VGZRRLLH
+  hash-secret: RPCDP62RVGAN4YTL6OH0MY3DW4J4P67L
+  api-url: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html
+  version: 2.1.0
+
+app:
+  services:
+    order: http://localhost:8083/orders
